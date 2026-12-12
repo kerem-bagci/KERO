@@ -1,0 +1,396 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/board.gd" id="2_board"]
+[ext_resource type="Script" path="res://scripts/piece_view.gd" id="3_piece"]
+[ext_resource type="Script" path="res://scripts/sfx.gd" id="4_sfx"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0862745, 0.160784, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" type="HBoxContainer" parent="SafeMargin/VBox"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ScoreCard" type="PanelContainer" parent="SafeMargin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScoreVBox" type="VBoxContainer" parent="SafeMargin/VBox/Header/ScoreCard"]
+layout_mode = 2
+alignment = 1
+
+[node name="ScoreTitle" type="Label" parent="SafeMargin/VBox/Header/ScoreCard/ScoreVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 16
+text = "SKOR"
+horizontal_alignment = 1
+
+[node name="ScoreValue" type="Label" parent="SafeMargin/VBox/Header/ScoreCard/ScoreVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.980392, 0.988235, 1)
+theme_override_font_sizes/font_size = 34
+text = "0"
+horizontal_alignment = 1
+
+[node name="BestCard" type="PanelContainer" parent="SafeMargin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BestVBox" type="VBoxContainer" parent="SafeMargin/VBox/Header/BestCard"]
+layout_mode = 2
+alignment = 1
+
+[node name="BestTitle" type="Label" parent="SafeMargin/VBox/Header/BestCard/BestVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 16
+text = "EN İYİ"
+horizontal_alignment = 1
+
+[node name="BestValue" type="Label" parent="SafeMargin/VBox/Header/BestCard/BestVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.8, 0.0823529, 1)
+theme_override_font_sizes/font_size = 34
+text = "0"
+horizontal_alignment = 1
+
+[node name="ActionsVBox" type="VBoxContainer" parent="SafeMargin/VBox/Header"]
+custom_minimum_size = Vector2(196, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PauseButton" type="Button" parent="SafeMargin/VBox/Header/ActionsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+text = "DURAKLAT"
+
+[node name="SubActionsHBox" type="HBoxContainer" parent="SafeMargin/VBox/Header/ActionsVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="MuteButton" type="Button" parent="SafeMargin/VBox/Header/ActionsVBox/SubActionsHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "SES AÇIK"
+
+[node name="RestartButton" type="Button" parent="SafeMargin/VBox/Header/ActionsVBox/SubActionsHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "YENİDEN"
+
+[node name="BoardCenter" type="CenterContainer" parent="SafeMargin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GameBoard" type="Control" parent="SafeMargin/VBox/BoardCenter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 620)
+layout_mode = 2
+script = ExtResource("2_board")
+
+[node name="TrayPanel" type="PanelContainer" parent="SafeMargin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 210)
+layout_mode = 2
+
+[node name="TrayHBox" type="HBoxContainer" parent="SafeMargin/VBox/TrayPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Slot0" type="Control" parent="SafeMargin/VBox/TrayPanel/TrayHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PieceView0" type="Control" parent="SafeMargin/VBox/TrayPanel/TrayHBox/Slot0"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_piece")
+
+[node name="Slot1" type="Control" parent="SafeMargin/VBox/TrayPanel/TrayHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PieceView1" type="Control" parent="SafeMargin/VBox/TrayPanel/TrayHBox/Slot1"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_piece")
+
+[node name="Slot2" type="Control" parent="SafeMargin/VBox/TrayPanel/TrayHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PieceView2" type="Control" parent="SafeMargin/VBox/TrayPanel/TrayHBox/Slot2"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_piece")
+
+[node name="FXLayer" type="Control" parent="."]
+unique_name_in_owner = true
+z_index = 80
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+process_mode = 2
+visible = false
+z_index = 95
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0470588, 0.0627451, 0.12549, 0.84)
+
+[node name="Center" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseCard" type="PanelContainer" parent="PauseOverlay/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(540, 560)
+layout_mode = 2
+
+[node name="CardMargin" type="MarginContainer" parent="PauseOverlay/Center/PauseCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="CardVBox" type="VBoxContainer" parent="PauseOverlay/Center/PauseCard/CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.980392, 0.988235, 1)
+theme_override_font_sizes/font_size = 34
+text = "DURAKLATILDI"
+horizontal_alignment = 1
+
+[node name="PauseScoreLabel" type="Label" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.886275, 0.909804, 0.941176, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mevcut Skor: 0"
+horizontal_alignment = 1
+
+[node name="PauseBestLabel" type="Label" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.8, 0.0823529, 1)
+theme_override_font_sizes/font_size = 22
+text = "Senin En Yüksek Skorun: 0"
+horizontal_alignment = 1
+
+[node name="PauseLeaderboardPanel" type="PanelContainer" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LBBox" type="VBoxContainer" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox/PauseLeaderboardPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LBTitle" type="Label" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox/PauseLeaderboardPanel/LBBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 18
+text = "EN YÜKSEK SKORLAR"
+horizontal_alignment = 1
+
+[node name="PauseLeaderboardList" type="VBoxContainer" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox/PauseLeaderboardPanel/LBBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "DEVAM ET"
+
+[node name="PauseButtonsRow" type="HBoxContainer" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PauseRestartButton" type="Button" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox/PauseButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "YENİDEN"
+
+[node name="PauseMenuButton" type="Button" parent="PauseOverlay/Center/PauseCard/CardMargin/CardVBox/PauseButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "ANA MENÜ"
+
+[node name="GameOverOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0470588, 0.0627451, 0.12549, 0.84)
+
+[node name="Center" type="CenterContainer" parent="GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverCard" type="PanelContainer" parent="GameOverOverlay/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 360)
+layout_mode = 2
+
+[node name="CardMargin" type="MarginContainer" parent="GameOverOverlay/Center/GameOverCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="CardVBox" type="VBoxContainer" parent="GameOverOverlay/Center/GameOverCard/CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="GameOverTitle" type="Label" parent="GameOverOverlay/Center/GameOverCard/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.980392, 0.988235, 1)
+theme_override_font_sizes/font_size = 38
+text = "OYUN BİTTİ"
+horizontal_alignment = 1
+
+[node name="NewBestLabel" type="Label" parent="GameOverOverlay/Center/GameOverCard/CardMargin/CardVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.8, 0.0823529, 1)
+theme_override_font_sizes/font_size = 22
+text = "YENİ REKOR!"
+horizontal_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="GameOverOverlay/Center/GameOverCard/CardMargin/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.886275, 0.909804, 0.941176, 1)
+theme_override_font_sizes/font_size = 26
+text = "Skor: 0"
+horizontal_alignment = 1
+
+[node name="BestScoreLabel" type="Label" parent="GameOverOverlay/Center/GameOverCard/CardMargin/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 20
+text = "En İyi Skor: 0"
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="GameOverOverlay/Center/GameOverCard/CardMargin/CardVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "TEKRAR OYNA"
+
+[node name="GameOverMenuButton" type="Button" parent="GameOverOverlay/Center/GameOverCard/CardMargin/CardVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "ANA MENÜ"
+
+[node name="SoundFX" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_sfx")

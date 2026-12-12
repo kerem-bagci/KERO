@@ -1,0 +1,125 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/title_banner.jpg" id="2_banner"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0862745, 0.160784, 1)
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="TitleBanner" type="TextureRect" parent="RootVBox"]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
+texture = ExtResource("2_banner")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContentMargin" type="MarginContainer" parent="RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="ContentVBox" type="VBoxContainer" parent="RootVBox/ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ProfileCard" type="PanelContainer" parent="RootVBox/ContentMargin/ContentVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ProfileVBox" type="VBoxContainer" parent="RootVBox/ContentMargin/ContentVBox/ProfileCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NameRow" type="HBoxContainer" parent="RootVBox/ContentMargin/ContentVBox/ProfileCard/ProfileVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="RootVBox/ContentMargin/ContentVBox/ProfileCard/ProfileVBox/NameRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 18
+text = "Oyuncu Adı:"
+
+[node name="NameInput" type="LineEdit" parent="RootVBox/ContentMargin/ContentVBox/ProfileCard/ProfileVBox/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.972549, 0.980392, 0.988235, 1)
+theme_override_font_sizes/font_size = 20
+placeholder_text = "Adını yaz..."
+max_length = 16
+
+[node name="PersonalBestLabel" type="Label" parent="RootVBox/ContentMargin/ContentVBox/ProfileCard/ProfileVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.8, 0.0823529, 1)
+theme_override_font_sizes/font_size = 22
+text = "En Yüksek Skorun: 0"
+horizontal_alignment = 1
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="RootVBox/ContentMargin/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ContinueButton" type="Button" parent="RootVBox/ContentMargin/ContentVBox/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "ÖNCEKİ OYUNA DEVAM ET"
+
+[node name="NewGameButton" type="Button" parent="RootVBox/ContentMargin/ContentVBox/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "YENİ OYUN"
+
+[node name="LeaderboardCard" type="PanelContainer" parent="RootVBox/ContentMargin/ContentVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeaderboardVBox" type="VBoxContainer" parent="RootVBox/ContentMargin/ContentVBox/LeaderboardCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LeaderboardTitle" type="Label" parent="RootVBox/ContentMargin/ContentVBox/LeaderboardCard/LeaderboardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 22
+text = "EN YÜKSEK SKORLAR"
+horizontal_alignment = 1
+
+[node name="LeaderboardList" type="VBoxContainer" parent="RootVBox/ContentMargin/ContentVBox/LeaderboardCard/LeaderboardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
